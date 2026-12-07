@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ônix Atelier — Salão de beleza nos Jardins (site de demonstração)</title>
+<meta name="description" content="Corte, coloração, tratamentos, penteados e barbearia em um atelier de beleza reservado. Demonstração criada por Arthur Ferraz.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#0a0908">
+<link rel="preload" href="fonts/CormorantGaramond-normal-500.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#0a0908; --bg2:#12100d; --card:#16130f; --ink:#f3ece0; --mut:#a89d8a; --line:rgba(214,176,96,.22);
+  --gold:#d6b060; --gold2:#f1d594; --gold3:#9b7a35;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif; --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:400;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gold{background:linear-gradient(100deg,var(--gold3),var(--gold2) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,4.6vw,4rem)}
+em{font-style:italic}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border:1px solid var(--gold);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:transform .35s,background .35s,color .35s,box-shadow .35s;background:transparent;position:relative;overflow:hidden}
+.btn.solid{background:linear-gradient(100deg,var(--gold3),var(--gold2) 50%,var(--gold));color:#17110a;border-color:transparent}
+.btn.solid:hover{box-shadow:0 10px 40px -8px rgba(214,176,96,.55);transform:translateY(-2px)}
+.btn.ghost:hover{background:rgba(214,176,96,.12);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn svg{width:16px;height:16px;transition:transform .35s}
+.btn:hover svg{transform:translateX(4px)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);transition:background .4s,padding .4s,backdrop-filter .4s}
+nav.sc{background:rgba(10,9,8,.78);backdrop-filter:blur(14px);padding-block:14px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.7rem;letter-spacing:.14em;font-weight:500}
+.logo i{width:30px;height:30px;border:1px solid var(--gold);display:grid;place-items:center;transform:rotate(45deg);flex:none}
+.logo i b{transform:rotate(-45deg);font-size:.95rem;font-style:normal;color:var(--gold)}
+.menu{display:flex;gap:38px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.menu a{position:relative;padding:6px 0;color:var(--ink);opacity:.82;transition:opacity .3s}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.menu a:hover{opacity:1}.menu a:hover::after{transform:scaleX(1)}
+nav .btn{padding:12px 22px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:130px var(--pad) 90px}
+.hero-bg{position:absolute;inset:-6% 0 -6% 0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:78% 20%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,9,8,.97) 0%,rgba(10,9,8,.86) 30%,rgba(10,9,8,.25) 62%,rgba(10,9,8,.05) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
+.hero-in{position:relative;z-index:2;max-width:760px}
+.hero h1{font-size:clamp(3rem,7.6vw,7rem);margin:26px 0 28px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln>span{display:inline-block}
+.hero p.sub{font-size:clamp(1rem,1.25vw,1.15rem);color:#d8cfbf;max-width:520px;font-weight:300}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.chip{position:absolute;z-index:2;right:var(--pad);bottom:72px;display:flex;align-items:center;gap:16px;padding:16px 22px;border:1px solid var(--line);background:rgba(10,9,8,.55);backdrop-filter:blur(12px)}
+.chip .n{font-family:var(--serif);font-size:2.2rem;line-height:1}
+.chip .st{color:var(--gold);letter-spacing:.2em;font-size:.9rem}
+.chip small{display:block;color:var(--mut);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.scrollhint{position:absolute;z-index:2;left:var(--pad);bottom:34px;display:flex;align-items:center;gap:14px;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.scrollhint i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:0 var(--pad);background:linear-gradient(180deg,rgba(214,176,96,.05),transparent)}
+.stat{padding:46px 24px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,4.4vw,4.2rem);line-height:1}
+.stat span{display:block;margin-top:12px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+
+/* serviços */
+.serv{padding:130px 0 40px;position:relative}
+.serv-head{padding:0 var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:60px}
+.serv-head h2{max-width:720px;margin-top:20px}
+.serv-head p{max-width:380px;color:var(--mut)}
+.pin{overflow:hidden}
+.track{display:flex;gap:28px;padding:0 var(--pad);width:max-content}
+.card{position:relative;flex:none;width:min(31vw,470px);aspect-ratio:3/4;overflow:hidden;background:var(--card);border:1px solid var(--line);isolation:isolate}
+.card .ph{position:absolute;inset:0;overflow:hidden}
+.card .ph img{width:100%;height:112%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.04)}
+.card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,9,8,.94) 0%,rgba(10,9,8,.45) 38%,transparent 62%)}
+.card .tx{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:30px 30px 32px}
+.card .no{font-size:.72rem;letter-spacing:.3em;color:var(--gold)}
+.card h3{font-size:clamp(1.9rem,2.6vw,2.6rem);margin:8px 0 10px}
+.card p{font-size:.92rem;color:#cdc3b1;max-width:340px;font-weight:300}
+.card .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.card .go::after{content:"";width:34px;height:1px;background:var(--gold);transition:width .4s}
+.card:hover .go::after{width:60px}
+
+/* sobre */
+.about{padding:150px var(--pad) 120px;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(40px,6vw,110px);align-items:center}
+.about .frame{position:relative;overflow:hidden;clip-path:inset(0 0 0 0);aspect-ratio:3/2}
+.about .frame img{width:100%;height:118%;object-fit:cover}
+.about .edge{position:absolute;inset:18px;border:1px solid rgba(241,213,148,.4);pointer-events:none}
+.about h2{margin:22px 0 26px}
+.about p{color:#cdc3b1;font-weight:300;max-width:480px}
+.about ul{list-style:none;margin:34px 0 40px;display:grid;gap:14px}
+.about li{display:flex;gap:16px;align-items:baseline;font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:14px}
+.about li b{color:var(--gold);font-family:var(--serif);font-size:1.3rem;font-weight:500;min-width:36px}
+
+/* marcas */
+.marcas{border-block:1px solid var(--line);padding:38px 0;overflow:hidden;background:var(--bg2)}
+.marcas small{display:block;text-align:center;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--mut);margin-bottom:24px}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2.2rem);letter-spacing:.2em;text-transform:uppercase;color:rgba(243,236,224,.5);padding:0 clamp(28px,4vw,64px);white-space:nowrap}
+.mq span::after{content:"◆";color:var(--gold3);font-size:.5em;margin-left:clamp(28px,4vw,64px);vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* frase */
+.quote{padding:150px var(--pad);text-align:center}
+.quote blockquote{font-family:var(--serif);font-size:clamp(1.9rem,4.2vw,3.8rem);line-height:1.15;max-width:1000px;margin:0 auto;font-weight:400}
+.quote cite{display:block;margin-top:34px;font-style:normal;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.quote .w{display:inline-block;opacity:1}
+
+/* agendar */
+.book{position:relative;padding:130px var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:center;background:radial-gradient(900px 500px at 85% 20%,rgba(214,176,96,.1),transparent 60%),var(--bg2);border-top:1px solid var(--line)}
+.book h2{margin:22px 0 22px}
+.book .lead{color:#cdc3b1;font-weight:300;max-width:460px}
+.info{margin-top:36px;display:grid;gap:10px;font-size:.92rem;color:var(--mut)}
+.info b{color:var(--ink);font-weight:500}
+form{display:grid;gap:16px;padding:clamp(24px,3.4vw,46px);border:1px solid var(--line);background:rgba(10,9,8,.6)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:8px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+input,select{background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 2px;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink);border-radius:0;color-scheme:dark}
+select option{background:#16130f}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.ok{display:none;color:var(--gold2);font-size:.92rem;border:1px solid var(--line);padding:14px 16px}
+.note{font-size:.72rem;color:var(--mut);letter-spacing:.04em}
+
+/* rodapé */
+footer{padding:60px var(--pad) 40px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;font-size:.88rem;color:var(--mut)}
+footer h4{font-weight:600;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+footer a:hover{color:var(--ink)}
+footer .logo{color:var(--ink);margin-bottom:14px}
+.soc{display:flex;gap:14px;margin-top:14px}
+.soc a{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);transition:background .3s,transform .3s,color .3s}
+.soc a:hover{background:rgba(214,176,96,.14);transform:translateY(-2px);color:var(--gold2)}
+.soc svg{width:20px;height:20px}
+.base{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:24px;font-size:.76rem}
+
+/* responsivo */
+@media (max-width:1000px){
+  .menu{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .about,.book{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr 1fr}
+  .track{flex-direction:column;width:auto;gap:20px}
+  .card{width:100%;aspect-ratio:4/5}
+  .pin{overflow:visible}
+}
+@media (max-width:640px){
+  .hero{padding-top:54svh;align-items:flex-start;min-height:auto}
+  .hero-bg{inset:0 0 auto 0;height:68svh}
+  .hero::before{background:linear-gradient(180deg,rgba(10,9,8,.55) 0,transparent 16%,transparent 36%,var(--bg) 62%)}
+  .hero-bg img{object-position:84% 8%}
+  .hero h1{font-size:clamp(2.6rem,12vw,3.4rem);margin:18px 0 18px}
+  .chip,.scrollhint{display:none}
+  nav .btn{display:none}
+  .row{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr}
+  .cta .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.mq{animation:none}.scrollhint i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#topo" class="logo" aria-label="Ônix Atelier"><i><b>Ô</b></i>ÔNIX</a>
+  <div class="menu">
+    <a href="#servicos">Serviços</a>
+    <a href="#atelier">O atelier</a>
+    <a href="#agendar">Agendar</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <a href="#agendar" class="btn ghost">Agendar horário</a>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="hero-bg" id="heroBg"><img src="imagens/web/hero.webp" alt="Cliente de cabelo longo ondulado castanho-acobreado dentro do atelier, com espelhos e luz dourada ao fundo" width="2528" height="1696" fetchpriority="high"></div>
+  <div class="hero-in">
+    <div class="eyebrow" id="hEy">Atelier de beleza · Jardins</div>
+    <h1>
+      <span class="ln"><span>Beleza que</span></span>
+      <span class="ln"><span>revela a sua</span></span>
+      <span class="ln"><span class="gold"><em>melhor versão</em></span></span>
+    </h1>
+    <p class="sub" id="hSub">Corte, coloração e tratamentos feitos por especialistas, em um ambiente reservado, com atendimento exclusivo e hora marcada.</p>
+    <div class="cta" id="hCta">
+      <a href="#agendar" class="btn solid">Agendar horário <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <a href="#servicos" class="btn ghost">Conhecer os serviços</a>
+    </div>
+  </div>
+  <div class="chip" id="hChip"><span class="n">4,9</span><span><span class="st">★★★★★</span><small>Avaliação das clientes</small></span></div>
+  <div class="scrollhint"><i></i>Role para explorar</div>
+</header>
+
+<section class="stats" aria-label="Números do atelier">
+  <div class="stat"><b data-to="12">12</b><span>Anos de atelier</span></div>
+  <div class="stat"><b data-to="8500" data-suf="+">8.500+</b><span>Clientes atendidos</span></div>
+  <div class="stat"><b data-to="15">15</b><span>Especialistas</span></div>
+  <div class="stat"><b data-to="4.9" data-dec="1">4,9</b><span>Nota média</span></div>
+</section>
+
+<section class="serv" id="servicos">
+  <div class="serv-head">
+    <div>
+      <div class="eyebrow">Nossos serviços</div>
+      <h2>Cada fio tratado como <em class="gold">peça única</em></h2>
+    </div>
+    <p>Cinco especialidades, uma só régua de qualidade: produto profissional, tempo de sobra e acabamento que dura.</p>
+  </div>
+  <div class="pin" id="pin">
+    <div class="track" id="track">
+      <a href="#agendar" class="card" data-s="Corte"><div class="ph"><img src="imagens/web/corte.webp" alt="Cabeleireira cortando mechas com tesoura e pente" loading="lazy" width="1792" height="2400"></div><div class="tx"><span class="no">01</span><h3>Corte</h3><p>Corte desenhado para o seu rosto e a sua rotina, com consultoria antes da primeira tesourada.</p><span class="go">Agendar</span></div></a>
+      <a href="#agendar" class="card" data-s="Coloração"><div class="ph"><img src="imagens/web/coloracao.webp" alt="Cabelo castanho com luzes douradas e ondas suaves" loading="lazy" width="1792" height="2400"></div><div class="tx"><span class="no">02</span><h3>Coloração</h3><p>Mechas, morenas iluminadas e tons de cobre com brilho de vitrine e fios íntegros.</p><span class="go">Agendar</span></div></a>
+      <a href="#agendar" class="card" data-s="Tratamentos"><div class="ph"><img src="imagens/web/tratamentos.webp" alt="Cabelo liso, longo e brilhante com contraluz dourado" loading="lazy" width="1792" height="2400"></div><div class="tx"><span class="no">03</span><h3>Tratamentos</h3><p>Reconstrução, hidratação profunda e alinhamento para recuperar toque e brilho.</p><span class="go">Agendar</span></div></a>
+      <a href="#agendar" class="card" data-s="Penteados"><div class="ph"><img src="imagens/web/penteados.webp" alt="Penteado trançado preso com cachos soltos, de perfil" loading="lazy" width="1792" height="2400"></div><div class="tx"><span class="no">04</span><h3>Penteados</h3><p>Tranças, coques e acabamentos para noivas, formaturas e noites que pedem destaque.</p><span class="go">Agendar</span></div></a>
+      <a href="#agendar" class="card" data-s="Barbearia"><div class="ph"><img src="imagens/web/barbearia.webp" alt="Barbeiro aparando a barba de um cliente em cadeira de couro" loading="lazy" width="1792" height="2400"></div><div class="tx"><span class="no">05</span><h3>Barbearia</h3><p>Corte, barba na navalha e toalha quente em uma cadeira reservada.</p><span class="go">Agendar</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="atelier">
+  <div class="frame" id="aFrame"><img src="imagens/web/salao.webp" alt="Corredor do atelier com cadeiras pretas, espelhos redondos iluminados e plantas" loading="lazy" width="2528" height="1696"><span class="edge"></span></div>
+  <div id="aTx">
+    <div class="eyebrow">O atelier</div>
+    <h2>Um espaço feito para <em class="gold">você desacelerar</em></h2>
+    <p>Pouca gente por horário, cadeiras amplas e luz pensada para ver a cor de verdade. Aqui ninguém corre: o tempo faz parte do serviço.</p>
+    <ul>
+      <li><b>01</b>Atendimento individual, do começo ao fim</li>
+      <li><b>02</b>Produtos profissionais e colorimetria testada</li>
+      <li><b>03</b>Café, chá e espaço silencioso enquanto a cor age</li>
+    </ul>
+    <a href="#agendar" class="btn solid">Reservar meu horário <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<section class="marcas" aria-label="Marcas que usamos">
+  <small>Trabalhamos com o que há de melhor</small>
+  <div class="mq" aria-hidden="true">
+    <span>Maison Veluda</span><span>Orfeu Paris</span><span>Kerata Lab</span><span>Solenne</span><span>Alba Noir</span><span>Cristallo</span>
+    <span>Maison Veluda</span><span>Orfeu Paris</span><span>Kerata Lab</span><span>Solenne</span><span>Alba Noir</span><span>Cristallo</span>
+  </div>
+</section>
+
+<section class="quote">
+  <blockquote id="qt">“Saí de lá com o cabelo que eu imaginava e nunca tinha conseguido explicar. Não foi um corte, foi uma conversa muito bem feita.”</blockquote>
+  <cite>Cliente do atelier</cite>
+</section>
+
+<section class="book" id="agendar">
+  <div>
+    <div class="eyebrow">Agendamento</div>
+    <h2>Reserve o seu <em class="gold">horário</em></h2>
+    <p class="lead">Escolha o serviço e o dia. Confirmamos por mensagem em até duas horas, em horário comercial.</p>
+    <div class="info">
+      <span><b>Endereço:</b> Jardins, São Paulo</span>
+      <span><b>Horário:</b> terça a sábado, 9h às 20h <small data-assumed>(exemplo)</small></span>
+    </div>
+  </div>
+  <form id="f" novalidate>
+    <div class="row">
+      <label>Nome<input type="text" name="nome" placeholder="Seu nome" required></label>
+      <label>WhatsApp<input type="tel" name="tel" placeholder="(00) 00000-0000"></label>
+    </div>
+    <div class="row">
+      <label>Serviço
+        <select name="serv" id="fs"><option>Corte</option><option>Coloração</option><option>Tratamentos</option><option>Penteados</option><option>Barbearia</option></select>
+      </label>
+      <label>Data<input type="date" name="data"></label>
+    </div>
+    <button class="btn solid" type="submit" style="justify-content:center">Solicitar horário</button>
+    <div class="ok" id="ok" role="status">Pedido de exemplo recebido. Este é um site de demonstração: nenhum dado foi enviado.</div>
+    <p class="note">Demonstração: o formulário não envia informações a ninguém.</p>
+  </form>
+</section>
+
+<footer id="contato">
+  <div>
+    <a href="#topo" class="logo"><i><b>Ô</b></i>ÔNIX</a>
+    <p>Atelier de beleza nos Jardins, São Paulo.</p>
+  </div>
+  <div>
+    <h4>Atelier</h4>
+    <p>Jardins, São Paulo</p>
+    <p>Terça a sábado, 9h às 20h</p>
+  </div>
+  <div>
+    <h4>Site</h4>
+    <p><a href="#servicos">Serviços</a></p>
+    <p><a href="#agendar">Agendar</a></p>
+    <p class="soc">
+      <a href="#" aria-label="WhatsApp (link a definir)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.06-1.55A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.27 15l-.3-.18-3 .92.95-2.92-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.1 3.9c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.07 3.3 5.1 4.5 2.5 1 3.03.8 3.57.75.55-.05 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.8-1.67-2.1-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.2-.24-.58-.49-.5-.67-.5h-.57Z"/></svg></a>
+      <a href="#" aria-label="Instagram (link a definir)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </p>
+  </div>
+  <div class="base"><span>© 2026 Ônix Atelier · site de demonstração desenvolvido por Arthur Ferraz</span></div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function onS(){nav.classList.toggle('sc',window.scrollY>40)}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+
+  /* formulário de demonstração */
+  var f=document.getElementById('f'),ok=document.getElementById('ok');
+  f.addEventListener('submit',function(e){e.preventDefault();ok.style.display='block'});
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('click',function(){document.getElementById('fs').value=c.getAttribute('data-s')});
+  });
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!window.gsap||!window.ScrollTrigger)return;   // sem animação: tudo já está visível
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* entrada do hero */
+  var tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.from('#heroBg img',{scale:1.16,duration:2.2,ease:'power2.out'},0)
+    .from('#hEy',{opacity:0,x:-20,duration:.9},.2)
+    .from('.hero h1 .ln>span',{yPercent:115,duration:1.15,stagger:.14},.3)
+    .from('#hSub',{opacity:0,y:24,duration:.9},.95)
+    .from('#hCta .btn',{opacity:0,y:24,duration:.8,stagger:.12},1.1)
+    .from('#hChip',{opacity:0,y:30,duration:.9},1.3)
+    .from('nav',{yPercent:-100,opacity:0,duration:.9},.2);
+
+  /* paralaxe do hero ao rolar */
+  gsap.to('#heroBg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero-in',{yPercent:-10,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'35% top',end:'bottom top',scrub:true}});
+
+  /* contadores */
+  document.querySelectorAll('.stat b').forEach(function(el){
+    var to=parseFloat(el.dataset.to),dec=parseInt(el.dataset.dec||0,10),suf=el.dataset.suf||'',o={v:0};
+    gsap.to(o,{v:to,duration:2,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true},
+      onUpdate:function(){var s=dec?o.v.toFixed(dec).replace('.',','):Math.round(o.v).toLocaleString('pt-BR');el.textContent=s+suf}});
+  });
+  gsap.from('.stat',{opacity:0,y:30,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.stats',start:'top 90%'}});
+
+  /* títulos de seção */
+  gsap.from('.serv-head > *',{opacity:0,y:40,duration:1,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:'.serv-head',start:'top 85%'}});
+
+  var mm=gsap.matchMedia();
+  mm.add('(min-width:1001px)',function(){
+    var track=document.getElementById('track'),pin=document.getElementById('pin');
+    var dist=function(){return Math.max(0,track.scrollWidth-window.innerWidth)};
+    var tw=gsap.to(track,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:pin,start:'center center',end:function(){return '+='+dist()},pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true}});
+    gsap.utils.toArray('.card .ph img').forEach(function(img){
+      gsap.fromTo(img,{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:img.closest('.card'),containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
+    });
+  });
+  mm.add('(max-width:1000px)',function(){
+    gsap.utils.toArray('.card').forEach(function(c){
+      gsap.from(c,{opacity:0,y:60,duration:1,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 88%'}});
+      gsap.fromTo(c.querySelector('.ph img'),{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'bottom top',scrub:true}});
+    });
+  });
+
+  /* sobre: a foto abre da moldura e o texto entra */
+  gsap.fromTo('#aFrame',{clipPath:'inset(14% 10% 14% 10%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'#aFrame',start:'top 90%',end:'center 55%',scrub:true}});
+  gsap.fromTo('#aFrame img',{yPercent:-8,scale:1.08},{yPercent:4,scale:1,ease:'none',scrollTrigger:{trigger:'#aFrame',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('#aTx > *',{opacity:0,y:36,duration:1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#aTx',start:'top 80%'}});
+
+  /* frase: palavra por palavra */
+  var q=document.getElementById('qt'),words=q.textContent.trim().split(/\s+/);
+  q.innerHTML=words.map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+  gsap.fromTo('#qt .w',{opacity:.14},{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'#qt',start:'top 78%',end:'bottom 45%',scrub:true}});
+
+  /* agendamento */
+  gsap.from('.book > *',{opacity:0,y:50,duration:1,stagger:.2,ease:'power3.out',scrollTrigger:{trigger:'.book',start:'top 75%'}});
+
+  window.addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
